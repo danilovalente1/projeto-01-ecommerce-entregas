@@ -1,15 +1,28 @@
-# Diário de IA
+# Diário de IA — Projeto 1 (E-commerce)
 
-| Etapa | Tarefa | Ferramenta | O que gerou | O que corrigi | Tempo poupado |
-| --- | --- | --- | --- | --- | --- |
-| 0 | Criar o repositório e a estrutura de pastas | Claude | Configuração do GitHub e comandos Git Bash para clonar, criar pastas e o .gitignore | Tinha baixado o ZIP em vez de clonar; refiz pelo git clone. Conferi no git status que os CSVs não iam para o GitHub | ~1 h |
-| 1 | Preencher o canvas do produto | Claude | Rascunho dos 6 campos que faltavam no canvas | Revisei e ajustei a redação; tirei "transportadoras" porque a base não identifica a transportadora (a confirmar no CSV) | ~20 min |
+Regra: a IA propõe, eu verifico. Toda decisão importante é escrita primeiro por mim,
+depois comparada com a IA.
+
+## Registro
+
+| Data | Etapa | Tarefa | Ferramenta | O que a IA gerou | O que eu corrigi / decidi | Tempo poupado (estimado) |
+|---|---|---|---|---|---|---|
+| 15/12 | Planejamento | Método das 5 habilidades e plano dos 3 projetos | Claude | Método, ordem dos projetos, cronograma | Mudei a ordem: e-commerce primeiro para pegar ritmo; incluí automação em Python e modelo preditivo no Projeto 1 após o feedback do currículo | ~4 h |
+| 15/12 | Etapa 0 | Download da base | Claude | Tentou baixar do Kaggle e falhou (sem acesso) | Fiz o download manual | 0 h |
+| 16/12 | Etapa 2 | Fluxo de dados e ADRs | Claude | Diagrama Mermaid, ADR-001 e ADR-002 | Reordenei o arquivo; corrigi "único usuário de demonstração", que contradizia o Canvas | ~1,5 h |
+| 16/12 | Etapa 2 | Simulação de supervisor cético | Claude | 3 perguntas sobre as decisões | Respondi com minhas palavras; a resposta 2 estava incompleta (faltava "mesma base validada nos dois ramos") | — (aprendizado) |
+| 16/12 | Etapa 3 | Critérios de validação e templates do log e do diário | Claude | 6 famílias de checagem, regra APTA / NÃO APTA, estrutura dos 2 documentos | Mantive os critérios propostos, definidos antes de rodar a validação | ~1,5 h |
+| 16/12 | Etapa 3 | Script validar_dados.py (nulos, duplicados, datas impossíveis, status, log automático) | Claude Code | Script completo com as checagens e a geração automática do reports/log_validacao.md | Nenhum erro de execução; validei os resultados de cada checagem antes de aceitar o log. [preencher: exemplo concreto do que conferi] | ~5 h (≈1 dia sozinho; ~3 h com IA, incluindo a validação) |
+| 16/12 | Etapa 3 | Conferência dos nomes reais das colunas e da licença | Manual | — | Comparei as colunas citadas pela IA com o head() dos CSVs: todas batiam; licença CC BY-NC-SA 4.0 confirmada no Kaggle | — |
+
+**Total estimado até 16/12:** ~12 h poupadas
 
 ## Prompts que funcionaram (reutilizáveis)
 
-- "Revise meu canvas-produto.md contra o template do método e diga o que falta ou está errado." → apontou campos faltantes e um erro de premissa.
+- "Faça o papel de um supervisor cético e questione minhas decisões da etapa X, uma pergunta por vez."
+- "Antes de me dar a resposta, critique esta minha versão: [rascunho]."
 
 ## Lições
 
-- A IA sugeriu algo que eu teria deixado passar (transportadoras não existem na base), mas eu preciso confirmar isso no dado, não só confiar.
-- Baixar o ZIP não é o mesmo que clonar: o ZIP não tem ligação com o GitHub.
+- [preencher: o que aprendi sobre regressão logística × gradient boosting, nas minhas palavras]
+- [preencher: por que validar não é "zero problemas", e sim problemas conhecidos com decisão]
