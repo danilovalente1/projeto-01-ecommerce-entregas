@@ -24,5 +24,5 @@ depois comparada com a IA.
 
 ## Lições
 
-- [preencher: o que aprendi sobre regressão logística × gradient boosting, nas minhas palavras]
-- [preencher: por que validar não é "zero problemas", e sim problemas conhecidos com decisão]
+- Para validar dados uso 3 resultados: aprovado, aprovado com ressalva e reprovado, a partir de 6 famílias de checagem (completude, unicidade, integridade entre tabelas, nulos com regra, lógica de datas e faixas de valores). Os critérios são definidos antes de rodar, e validar não é ter zero problemas: é ter decisão registrada para cada um.
+- Vamos usar 2 modelos para prever o risco de o pedido atrasar: primeiro a regressão logística, para entender com clareza os motivos do risco, e depois o gradient boosting, para ver se há muita diferença. A escolha final pondera acerto e facilidade de explicar para a diretoria.

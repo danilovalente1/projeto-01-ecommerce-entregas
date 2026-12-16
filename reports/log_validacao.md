@@ -1,6 +1,6 @@
 # Log de validação: resultados
 
-Gerado automaticamente por `src/validar_dados.py` em 16/12/2026 11:31.
+Gerado automaticamente por `src/validar_dados.py` em 16/12/2026 11:40.
 Critérios definidos em `docs/log-validacao.md`. Não edite este arquivo
 à mão: ele é sobrescrito a cada execução.
 

@@ -31,3 +31,9 @@ flowchart TD
 - Opções consideradas: A) regressão logística | B) gradient boosting desde o início.
 - Decisão e motivo: A como modelo principal; B só entra se melhorar de forma relevante o % de atrasos capturados nos 20% de maior risco. A logística mostra o peso de cada fator (rota, prazo prometido, frete), o que vira argumento no memo.
 - Consequência / o que fica mais difícil: pode perder um pouco de desempenho; a comparação entre A e B fica registrada no notebook para justificar a escolha.
+
+## ADR-003: dimensão de CEP agregada para o mapa
+- Contexto: a geolocalização tem ~53 linhas por prefixo de CEP (1 milhão de linhas); relacionar direto duplicaria pedidos.
+- Opções consideradas: A) mapa só por UF | B) dimensão de CEP agregada (1 linha por CEP).
+- Decisão e motivo: B, para mostrar a concentração de pedidos num mapa detalhado. Mediana das coordenadas (resiste a pontos errados), filtro de território brasileiro e conversão com cultura en-US.
+- Consequência: 279 pedidos (0,28%) ficam fora do mapa; a DIM_cep liga só aos clientes (ligar aos vendedores criaria caminho ambíguo até os pedidos).

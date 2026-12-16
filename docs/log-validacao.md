@@ -56,6 +56,7 @@ Execução de 16/12/2026. Detalhe completo em `reports/log_validacao.md`.
   - Os dados não apoiam o voucher: 3% de uso, igual ao resto da base.
   - 19 pedidos pagaram a menos, sem causa identificada.
   - Decisão: **seguir**. A receita do painel usa preço + frete da tabela de itens, então a divergência não afeta nenhum KPI.
+  - DIM_cep: 158 CEPs de clientes sem geolocalização → 279 pedidos (0,28%) fora do mapa. Aceito: não afeta a análise de concentração. 5 CEPs removidos por terem todos os pontos fora do Brasil.
 
 ## 3. Premissas assumidas (e como podem estar erradas)
 
