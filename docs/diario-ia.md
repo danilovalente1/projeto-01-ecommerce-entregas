@@ -14,8 +14,14 @@ depois comparada com a IA.
 | 16/12 | Etapa 3 | Critérios de validação e templates do log e do diário | Claude | 6 famílias de checagem, regra APTA / NÃO APTA, estrutura dos 2 documentos | Mantive os critérios propostos, definidos antes de rodar a validação | ~1,5 h |
 | 16/12 | Etapa 3 | Script validar_dados.py (nulos, duplicados, datas impossíveis, status, log automático) | Claude Code | Script completo com as checagens e a geração automática do reports/log_validacao.md | Nenhum erro de execução; validei os resultados de cada checagem antes de aceitar o log. [preencher: exemplo concreto do que conferi] | ~5 h (≈1 dia sozinho; ~3 h com IA, incluindo a validação) |
 | 16/12 | Etapa 3 | Conferência dos nomes reais das colunas e da licença | Manual | — | Comparei as colunas citadas pela IA com o head() dos CSVs: todas batiam; licença CC BY-NC-SA 4.0 confirmada no Kaggle | — |
+| 16/12 | Etapa 4a | Modelo estrela: dCalendario, DIM_cep (1 milhão → 19.010 linhas), relações muitos:1 em sentido único | Claude (MCP Power BI) | Calendário via DAX, código M da DIM_cep, diagnóstico das relações | Desliguei a data/hora automática; criei data_compra no Power Query (a data com hora não casava com o calendário); apliquei o M da DIM_cep | ~5 h |
+| 16/12 | Etapa 4a | Colunas de negócio e 11 medidas DAX | Claude (MCP Power BI) | valido_para_prazo, dias_atraso, nota_pedido e medidas em pastas | Conferi a base de prazo: 96.478 − 8 − 23 = 96.447, bate exatamente | ~3 h |
+| 16/12 | Etapa 4a | Erro de localidade na carga (preço ×100) | Claude (MCP Power BI) | Detectou preço mínimo 85 e nenhum valor com centavos | Corrigi a localidade de importação do arquivo para en-US; receita foi de R$ 1,58 bi para R$ 15,84 mi | ~1,5 h |
+| 16/12 | Etapa 4b | H1: atraso × nota | Claude | Conferência do gráfico | Meu gráfico usava valido_para_prazo (4,16 × 1,76) e respondia outra pergunta; criei status_prazo (4,29 no prazo × 2,27 atrasado) | ~0,5 h |
+| 16/12 | Etapa 4b | H2: rotas | Claude | Colunas de rota, margem de erro por rota | Interpretei: confirmada com ressalva — SP → RJ (rota curta) com 14,2% de atraso | ~2 h |
+| 16/12 | Etapa 4b | H3: filtro de categoria não funcionava | Claude (MCP Power BI) | Diagnóstico da direção do filtro e medidas com CROSSFILTER | Propus analisar por peso médio e por volume; ajustamos para faixas no nível do pedido + dispersão por categoria | ~2 h |
 
-**Total estimado até 16/12:** ~12 h poupadas
+**Total estimado até 16/12:** ~26 h poupadas (≈ 7 h de trabalho com IA × ≈ 33 h estimadas sem IA; ~4,5× mais rápido)
 
 ## Prompts que funcionaram (reutilizáveis)
 
@@ -26,3 +32,6 @@ depois comparada com a IA.
 
 - Para validar dados uso 3 resultados: aprovado, aprovado com ressalva e reprovado, a partir de 6 famílias de checagem (completude, unicidade, integridade entre tabelas, nulos com regra, lógica de datas e faixas de valores). Os critérios são definidos antes de rodar, e validar não é ter zero problemas: é ter decisão registrada para cada um.
 - Vamos usar 2 modelos para prever o risco de o pedido atrasar: primeiro a regressão logística, para entender com clareza os motivos do risco, e depois o gradient boosting, para ver se há muita diferença. A escolha final pondera acerto e facilidade de explicar para a diretoria.
+- Localidade: o script Python valida os dados e as tabelas para seguir no Power BI ou no notebook, mas o Power BI estava configurado para a localidade do Brasil e leu o formato dos Estados Unidos de forma incorreta, distorcendo os valores numéricos (ex.: 19.90 → 1990). Lição: validar a origem não garante o dado depois da carga; confiro faixas de valores em cada etapa.
+- Pergunta × gráfico: a coluna do eixo precisa separar exatamente os grupos que a hipótese compara. Usei valido_para_prazo (válido × inválido) quando a H1 pedia no prazo × atrasado; criei status_prazo e o resultado mudou de 4,16 × 1,76 para 4,29 × 2,27. Percebi o erro porque o número não bateu com o esperado.
+- Direção do filtro: como os relacionamentos e sentidos do modelo estrela já estão definidos, não altero a relação; uso a função CROSSFILTER dentro da medida para filtrar os pedidos pelos seus itens, já que as categorias dos produtos filtram só os itens. Deixar a relação bidirecional valeria para o modelo inteiro e criaria ambiguidade e lentidão.
