@@ -13,6 +13,7 @@ Cenário fictício construído sobre dados públicos reais (~100 mil pedidos, 20
 | H2 | Atraso se concentra em rotas interestaduais longas | ✅ Confirmada com ressalva | No pico (nov/2017 a mar/2018): interestadual 15,3% × 5,7% no mesmo estado; fora do pico, quase igual (4,2% × 3,9%) |
 | H3 | Categorias pesadas/volumosas atrasam mais | ⚠️ Refutada em parte | Categorias variam de 2,5% a 11,8%, mas sem relação com peso (correlação −0,02) |
 | H4 | O prazo prometido é folgado demais em algumas rotas e apertado em outras | ✅ Confirmada com ressalva | SP → AL atrasa 23,9% (folga de 9 dias) × RS → SP 1,2% (19 dias); em SP → RJ, 80% dos atrasos são de nov/2017 a mar/2018 |
+| H5 | O atraso de certas categorias vem de poucos vendedores | ⚠️ Refutada em parte | Sem os 5 vendedores com mais atrasos, as categorias críticas caem quase tanto quanto as normais; exceção em beleza_saude, com um vendedor do MA |
 
 Detalhes, margens de erro e regras: [reports/hipoteses.md](reports/hipoteses.md)
 
