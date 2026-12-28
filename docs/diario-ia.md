@@ -20,6 +20,8 @@ depois comparada com a IA.
 | 16/12 | Etapa 4b | H1: atraso × nota | Claude | Conferência do gráfico | Meu gráfico usava valido_para_prazo (4,16 × 1,76) e respondia outra pergunta; criei status_prazo (4,29 no prazo × 2,27 atrasado) | ~0,5 h |
 | 16/12 | Etapa 4b | H2: rotas | Claude | Colunas de rota, margem de erro por rota | Interpretei: confirmada com ressalva — SP → RJ (rota curta) com 14,2% de atraso | ~2 h |
 | 16/12 | Etapa 4b | H3: filtro de categoria não funcionava | Claude (MCP Power BI) | Diagnóstico da direção do filtro e medidas com CROSSFILTER | Propus analisar por peso médio e por volume; ajustamos para faixas no nível do pedido + dispersão por categoria | ~2 h |
+| 28/12 | Etapa 4b | H4: prazo prometido por rota, em SQL (DuckDB) | Claude Code | Queries com lacunas para eu completar, JOIN da rota, rascunho da conclusão | A IA se adiantou e fez a análise em pandas; redirecionei para SQL. Também me passou uma célula que dava erro (tabela `orders` inexistente) e refazia o que o notebook já tinha. Interpretei: SP → AL é apertada o ano todo; em SP → RJ o atraso se concentra de nov/2017 a mar/2018 | [preencher] |
+| 28/12 | Etapa 4b | H2: revisão pico × fora do pico, em SQL | Claude Code | Apontou que o pico afetava a H2, query com lacuna para eu completar, crítica da minha frase | Interpretei: a diferença só é grande no pico, então mudei a conclusão da H2. A IA completou que o pico pesa nas rotas interestaduais, não em todas | [preencher] |
 
 **Total estimado até 16/12:** ~26 h poupadas (≈ 7 h de trabalho com IA × ≈ 33 h estimadas sem IA; ~4,5× mais rápido)
 

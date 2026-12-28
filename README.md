@@ -10,9 +10,9 @@ Cenário fictício construído sobre dados públicos reais (~100 mil pedidos, 20
 | # | Hipótese | Resultado | Número-chave |
 |---|---|---|---|
 | H1 | Pedido atrasado tem nota menor | ✅ Confirmada | Nota 4,29 no prazo × 2,27 atrasado |
-| H2 | Atraso se concentra em rotas interestaduais longas | ✅ Confirmada com ressalva | Interestadual 8,1% × 4,5% no mesmo estado; SP → RJ (rota curta) com 14,2% |
+| H2 | Atraso se concentra em rotas interestaduais longas | ✅ Confirmada com ressalva | No pico (nov/2017 a mar/2018): interestadual 15,3% × 5,7% no mesmo estado; fora do pico, quase igual (4,2% × 3,9%) |
 | H3 | Categorias pesadas/volumosas atrasam mais | ⚠️ Refutada em parte | Categorias variam de 2,5% a 11,8%, mas sem relação com peso (correlação −0,02) |
-| H4 | O prazo prometido é irrealista em algumas rotas | 🔄 Em andamento | — |
+| H4 | O prazo prometido é folgado demais em algumas rotas e apertado em outras | ✅ Confirmada com ressalva | SP → AL atrasa 23,9% (folga de 9 dias) × RS → SP 1,2% (19 dias); em SP → RJ, 80% dos atrasos são de nov/2017 a mar/2018 |
 
 Detalhes, margens de erro e regras: [reports/hipoteses.md](reports/hipoteses.md)
 
@@ -43,14 +43,14 @@ flowchart LR
 ```
 ├── data/raw/          CSVs originais (não versionados — ver fonte abaixo)
 ├── src/               validar_dados.py
-├── notebooks/         análise e modelo preditivo (em construção)
+├── notebooks/         análise em SQL (sql.ipynb); modelo preditivo em construção
 ├── powerbi/           .pbix e prints (em construção)
 ├── docs/              arquitetura, canvas, log de validação, diário de IA
 └── reports/           hipóteses e memo para a diretoria
 ```
 
 ## Ferramentas
-Python (pandas) · Power BI (Power Query, DAX, modelagem) · Claude + MCP do Power BI · Git
+Python (pandas) · SQL (DuckDB) · Power BI (Power Query, DAX, modelagem) · Claude + MCP do Power BI · Git
 
 ## Fonte dos dados e licença
 [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) — licença [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Projeto sem fins comerciais; contexto de negócio fictício.

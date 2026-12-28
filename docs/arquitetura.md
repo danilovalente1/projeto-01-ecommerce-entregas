@@ -25,6 +25,7 @@ flowchart TD
 - Opções consideradas: A) CSVs → Power Query direto no Power BI | B) carregar os CSVs num banco (PostgreSQL ou DuckDB) e conectar o Power BI ao banco.
 - Decisão e motivo: A. O volume cabe no Power BI, os dados não mudam e um banco só acrescentaria instalação e manutenção, sem resolver nenhum problema real deste projeto.
 - Consequência / o que fica mais difícil: não há SQL nem histórico de cargas; se os dados passassem a chegar todo dia ou fossem compartilhados entre vários painéis, um banco viraria necessário (fica como evolução no Projeto 2 e no case).
+- Atualização (28/12/2026): a H4 e a revisão da H2 foram feitas em SQL com DuckDB, que lê os CSVs direto no notebook (`notebooks/sql.ipynb`), sem servidor nem carga. A decisão continua valendo: o Power BI segue lendo os CSVs pelo Power Query.
 
 ## ADR-002: modelo simples e explicável antes de modelo complexo
 - Contexto: a diretoria precisa entender por que um pedido é classificado como de alto risco para agir sobre ele.

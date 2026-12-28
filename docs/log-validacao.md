@@ -20,6 +20,14 @@ e toda ressalva tem decisão registrada.
 | 10 | Faixas | Valores | preço > 0 e frete ≥ 0 | Ressalva: exclui e conta |
 | 11 | Consistência | Pagamento × itens | Soma dos pagamentos ≈ preço + frete (tolerância R$ 0,05) | Ressalva: investigar |
 
+**Critério acrescentado depois (28/12/2026), na análise da H4 em SQL:**
+
+| # | Família | Checagem | Regra | Efeito |
+|---|---|---|---|---|
+| 15 | Janela de tempo | Data da compra | Só compras de 01/01/2017 a 31/08/2018 | 263 pedidos fora: a base de prazo vai de 96.447 para 96.184. Vale para a H4 e a revisão da H2; H1, H3 e a H2 original usaram a base sem essa janela |
+
+O que os dados mostram nas pontas: set a dez/2016 tem só 329 pedidos (4 em setembro, nenhum em novembro, 1 em dezembro), e set e out/2018 têm 20 pedidos, nenhum entregue. São meses incompletos, que distorceriam a comparação mês a mês.
+
 ## 2. Resultados (preenchido pelo script validar_dados.py)
 
 Execução de 16/12/2026. Detalhe completo em `reports/log_validacao.md`.
@@ -60,15 +68,16 @@ Execução de 16/12/2026. Detalhe completo em `reports/log_validacao.md`.
 
 ## 3. Premissas assumidas (e como podem estar erradas)
 
-- Pedidos com status diferente de "delivered" ficam fora das métricas de prazo.
-  Risco: se houver muitos pedidos travados em trânsito, o atraso real fica subestimado.
-- A data estimada de entrega é a promessa feita ao cliente na compra.
-  Risco: se a data tiver sido alterada depois, a "folga do prazo" perde sentido.
-- Envio antes da aprovação (1.359 pedidos) é atraso no registro da aprovação, não erro de data de envio.
-  Risco: se for a data de envio que está errada, o tempo de manuseio do vendedor (aprovação → envio) fica distorcido nesses pedidos.
-- A diferença entre pagamento e itens vem de juros de parcelamento.
-  Risco: se for outra coisa (taxa, estorno parcial), um KPI que use `payment_value` herdaria o erro. Por isso a receita usa só preço + frete.
-- [você] mais alguma premissa que surgir ao olhar os dados.
+| # | Data | Premissa | Por quê | Como pode estar errada | Mitigação |
+|---|---|---|---|---|---|
+| P-01 | 16/12 | Só pedidos "delivered" entram nas métricas de prazo | Os outros não têm data de entrega | Muitos pedidos travados em trânsito subestimam o atraso | Registrar quantos ficaram de fora (critério 12) |
+| P-02 | 16/12 | A data estimada é a promessa feita na compra | Campo gravado com o pedido | Se foi alterada depois, a "folga do prazo" perde sentido | Citar como limite no memo |
+| P-03 | 16/12 | Envio antes da aprovação = atraso no registro da aprovação | Mediana de 0,7 dia, padrão de lançamento tardio | Se a data errada for a de envio, o tempo de manuseio fica distorcido | Não usar aprovação → envio como KPI |
+| P-04 | 16/12 | Diferença pagamento × itens = juros de parcelamento | 98% dos divergentes parcelaram (51% no resto) | Taxa ou estorno contaminariam um KPI baseado em `payment_value` | Receita usa só preço + frete |
+| P-05 | 28/12 | Prioridade de UF/rota = nº de pedidos atrasados | Mede quantos clientes são afetados (25% de 3.000 > 50% de 20) | Volume alto ≠ fácil de resolver | Barra mostra a %; o memo diz "comece por" |
+| P-06 | 28/12 | Nota do pedido = média das suas avaliações | O cruzamento nota × atraso precisa de 1 nota por pedido; sem isso, um pedido com 3 avaliações pesaria 3 vezes. A média usa todas as avaliações, sem escolher uma | Se a avaliação mais recente for a "oficial" (cliente revisou a opinião), a média mistura opinião antiga e nova. 202 pedidos têm notas diferentes | Efeito na nota média geral: 0,0004 ponto. Teste de sensibilidade: refazer a H1 com a última avaliação e comparar |
+| P-07 | 28/12 | Atraso = dia da entrega > dia estimado | A data estimada não tem hora (100% à meia-noite); a promessa ao cliente é uma data. Comparar hora a hora marcaria como atrasados 1.291 pedidos entregues no próprio dia (8,13% × 6,79%) | (1) Se o sistema real prometer horário ou janela, quem chega no fim do dia pode ser um atraso para o cliente. (2) A definição é sim/não: 1 dia e 15 dias de atraso contam igual | Mostrar as duas taxas no apêndice do memo; usar "atraso médio em dias" como KPI complementar para mostrar o tamanho do atraso |
+| P-08 | 28/12 | Pico = compras de 01/11/2017 a 31/03/2018 | Nesses 5 meses, SP → RJ atrasa 31,3% (4,5% fora deles) e a média geral vai de 4,1% para 11,9% | O período foi escolhido depois de ver os dados, a partir de SP → RJ. Jan/2018 foi mais leve nessa rota (12,8%). A base não explica a causa nem garante que se repita | Tratar como achado exploratório; citar no memo e confirmar a causa com a operação |
 
 ## 4. Informações da IA que estavam erradas ou não verificadas
 
@@ -78,3 +87,5 @@ Execução de 16/12/2026. Detalhe completo em `reports/log_validacao.md`.
 | 15/12 | Licença CC BY-NC-SA 4.0 | Confirmada | Página do dataset no Kaggle |
 | 15/12 | Base com 9 arquivos | Confirmado em 16/12 | Critério 1 do script: 9 de 9 arquivos em data/raw |
 | 16/12 | Hipótese de voucher explicando a diferença de pagamento (critério 11) | Não se confirmou | Uso de voucher nos divergentes (3%) igual ao do resto da base (4%) |
+| 28/12 | Célula SQL que lia uma tabela `orders` | Erro da IA | A tabela não existia no notebook (Catalog Error); a célula também refazia o que `pedidos_prazo` já tinha |
+| 28/12 | A base da H4 no notebook deveria dar 96.447 pedidos | Erro da IA | O notebook aplica o critério 15; o certo é 96.184 |
