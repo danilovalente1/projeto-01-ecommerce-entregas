@@ -24,13 +24,17 @@ flowchart LR
     A[CSVs Olist] --> B[Python: validação]
     B --> C[Power Query]
     C --> D[Modelo estrela + DAX]
+    B --> G[SQL: testes das hipóteses]
+    G --> F
     B --> E[Notebook: modelo preditivo]
     D --> F[Painel Power BI + memo]
     E --> F
 ```
 
-- **Validação automática** em Python antes de qualquer análise: 11 checagens com critério definido antes de rodar → base APTA com ressalvas ([log](docs/log-validacao.md))
+- **Validação automática** em Python antes de qualquer análise: 11 checagens com critério definido antes de rodar, mais 4 acrescentadas durante a análise → base APTA com ressalvas ([log](docs/log-validacao.md), [relatório inicial](reports/analise-inicial-eda.pdf))
 - **Modelo estrela** no Power BI: 2 fatos, dimensões de cliente, vendedor, produto, calendário e CEP agregado
+- **Análise em SQL** (DuckDB) para testar as hipóteses ([notebook](notebooks/sql.ipynb))
+- **Processo de análise** em 8 etapas ([processo](docs/processo-analise.md))
 - **Decisões de arquitetura** registradas em ADRs ([arquitetura](docs/arquitetura.md))
 - **Uso de IA documentado:** o que foi gerado, o que foi corrigido e o tempo poupado ([diário de IA](docs/diario-ia.md))
 
@@ -46,8 +50,8 @@ flowchart LR
 ├── src/               validar_dados.py
 ├── notebooks/         análise em SQL (sql.ipynb); modelo preditivo em construção
 ├── powerbi/           .pbix e prints (em construção)
-├── docs/              arquitetura, canvas, log de validação, diário de IA
-└── reports/           hipóteses e memo para a diretoria
+├── docs/              processo, arquitetura, canvas, dicionário, log de validação, diário de IA
+└── reports/           relatório inicial, hipóteses e memo (em construção)
 ```
 
 ## Ferramentas

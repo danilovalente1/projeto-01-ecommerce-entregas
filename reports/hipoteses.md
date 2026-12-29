@@ -3,7 +3,9 @@
 Base: 96.447 pedidos válidos para prazo (de 99.441), conforme `docs/log-validacao.md`.
 Taxa geral de atraso: 6,8% · Nota média geral: 4,09.
 H1 a H3: análises feitas em 16/12/2026 no Power BI (medidas na tabela Medidas).
-H4 e revisões da H2 e da H3: análises feitas em 28/12/2026 em SQL (DuckDB, `notebooks/sql.ipynb`), só com compras de jan/2017 a ago/2018: 96.184 pedidos (critério 15 do log).
+H4, H5 e revisões da H1, H2 e H3: análises feitas em 28 e 29/12/2026 em SQL (DuckDB, `notebooks/sql.ipynb`), só com compras de jan/2017 a ago/2018: 96.184 pedidos (critério 15 do log).
+
+Origem das hipóteses: H1, H2 e H4 vêm das perguntas do plano (15/12). A H3 também foi definida antes da análise. A H5 nasceu do resultado da H3. O "pico" foi achado nos dados (P-08): é pista, não prova.
 
 ## Resumo
 
@@ -25,11 +27,31 @@ H4 e revisões da H2 e da H3: análises feitas em 28/12/2026 em SQL (DuckDB, `no
 | Entregue atrasado | 2,27 |
 | Fora da base de prazo (cancelado, não entregue ou data inconsistente; 2.994 pedidos) | 1,76 |
 
-- O atraso derruba a nota em cerca de 2 pontos.
+- Pedidos atrasados têm nota cerca de 2 pontos menor. É uma associação: a análise não prova que o atraso é a única causa.
 - Achado extra: pedido que não chega tem nota ainda menor (1,76) que o atrasado.
 - Visual: colunas com `status_prazo` no eixo e `Nota média` no valor.
 - Cuidado registrado: o primeiro gráfico usou `valido_para_prazo` no eixo e respondia outra pergunta (4,16 × 1,76).
 - Teste de sensibilidade (28/12/2026, em SQL, premissa P-06): com a última avaliação de cada pedido em vez da média, o resultado não muda (4,29 × 2,27 nas duas formas). Base: 95.541 pedidos com avaliação, de jan/2017 a ago/2018; 189 têm nota média diferente da última.
+- **Revisão de 29/12/2026, em SQL: a diferença aparece dentro e fora do pico** (compras de nov/2017 a mar/2018). Então o pico sozinho não a explica.
+
+| Período | No prazo | Atrasado | Diferença | Pedidos (no prazo / atrasado) |
+|---|---|---|---|---|
+| Fora do pico | 4,32 | 2,60 | 1,72 | 59.889 / 2.486 |
+| Pico | 4,23 | 2,06 | 2,17 | 29.274 / 3.892 |
+
+**Leitura:** no pico, a nota caiu nos dois grupos, mas muito mais entre os atrasados (0,54 ponto) do que entre os que receberam no prazo (0,10).
+
+- **Quem recebeu atrasado:** a nota cai mesmo entre atrasos do mesmo tamanho. Os atrasos um pouco mais longos do pico explicam cerca de 0,15 dos 0,54 ponto.
+
+| Dias de atraso | Fora do pico | Pico | Queda |
+|---|---|---|---|
+| 1 a 3 | 3,50 | 3,11 | 0,39 |
+| 4 a 7 | 2,31 | 1,95 | 0,36 |
+| 8 a 14 | 1,92 | 1,54 | 0,38 |
+| 15 ou mais | 2,04 | 1,60 | 0,44 |
+
+- **Quem recebeu no prazo:** a queda é pequena, mas não é acaso. Cerca de metade acompanha a entrega mais lenta (12,7 dias em média no pico, contra 10,0).
+- **Hipótese em aberto:** clientes do pico (Black Friday, Natal) têm expectativa mais alta e perdoam menos o atraso. Os dados combinam com isso, mas não provam: a base não mede expectativa, e outras causas são possíveis, como atendimento sobrecarregado.
 
 ## H2 — Rotas
 

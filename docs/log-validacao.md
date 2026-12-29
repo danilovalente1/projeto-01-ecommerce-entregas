@@ -1,6 +1,7 @@
 # Log de validação — Projeto 1 (E-commerce)
 
-Regra: os critérios abaixo foram definidos ANTES de rodar a validação.
+Regra: os critérios 1 a 11 foram definidos ANTES de rodar a validação.
+Os critérios 12 a 15 vieram depois, com os dados já vistos: são registros de achados, não testes às cegas.
 Uma base é considerada APTA quando nenhuma checagem bloqueante está reprovada
 e toda ressalva tem decisão registrada.
 
@@ -20,17 +21,22 @@ e toda ressalva tem decisão registrada.
 | 10 | Faixas | Valores | preço > 0 e frete ≥ 0 | Ressalva: exclui e conta |
 | 11 | Consistência | Pagamento × itens | Soma dos pagamentos ≈ preço + frete (tolerância R$ 0,05) | Ressalva: investigar |
 
-**Critério acrescentado depois (28/12/2026), na análise da H4 em SQL:**
+**Critérios acrescentados depois:**
 
 | # | Família | Checagem | Regra | Efeito |
 |---|---|---|---|---|
-| 15 | Janela de tempo | Data da compra | Só compras de 01/01/2017 a 31/08/2018 | 263 pedidos fora: a base de prazo vai de 96.447 para 96.184. Vale para a H4 e as revisões da H2 e da H3; a H1 e as versões originais da H2 e da H3 usaram a base sem essa janela |
+| 12 | Integridade | CEP do cliente tem coordenada | Sem coordenada, sai do mapa e é contado | 279 pedidos (0,28%) fora só do mapa |
+| 13 | Granularidade | Avaliações por pedido | 1 nota por pedido | Usa a média das avaliações do pedido (P-06) |
+| 14 | Completude | Pedidos fora das métricas de prazo | Contar por status | 2.963 pedidos não entregues ficam fora (P-01) |
+| 15 | Janela de tempo | Data da compra | Só compras de 01/01/2017 a 31/08/2018 | 263 pedidos fora: a base de prazo vai de 96.447 para 96.184. Vale para a H4, a H5 e as revisões da H1, H2 e H3; as versões originais da H1, H2 e H3 usaram a base sem essa janela |
+
+O 12 é de 16/12 (dimensão de CEP). O 13 e o 14 são de 28/12 (revisão do log). O 15 é de 28/12 (H4 em SQL).
 
 O que os dados mostram nas pontas: set a dez/2016 tem só 329 pedidos (4 em setembro, nenhum em novembro, 1 em dezembro), e set e out/2018 têm 20 pedidos, nenhum entregue. São meses incompletos, que distorceriam a comparação mês a mês.
 
-## 2. Resultados (preenchido pelo script validar_dados.py)
+## 2. Resultados
 
-Execução de 16/12/2026. Detalhe completo em `reports/log_validacao.md`.
+Critérios 1 a 11: script `validar_dados.py`, em 16/12/2026 (detalhe em `reports/log_validacao.md`). Critérios 12 a 15: checados fora do script.
 
 | Data | # | Encontrado | Status | Decisão |
 |---|---|---|---|---|
@@ -45,8 +51,12 @@ Execução de 16/12/2026. Detalhe completo em `reports/log_validacao.md`.
 | 16/12 | 9 | Todas as notas entre 1 e 5 | Aprovado | - |
 | 16/12 | 10 | 0 preços ≤ 0; 0 fretes < 0 | Aprovado | - |
 | 16/12 | 11 | 260 de 98.665 pedidos (0,26%) com pagamento ≠ preço + frete | Ressalva | Segue: receita usa preço + frete dos itens |
+| 16/12 | 12 | 158 CEPs de clientes sem coordenada → 279 pedidos (0,28%) | Ressalva | Fora só do mapa |
+| 28/12 | 13 | 547 de 98.673 pedidos avaliados (0,55%) têm 2 ou 3 avaliações | Ressalva | Nota do pedido = média das avaliações |
+| 28/12 | 14 | 2.963 de 99.441 pedidos (2,98%) não são "delivered" | Registrado | Fora das métricas de prazo |
+| 28/12 | 15 | 5 meses com menos de 10% da mediana; nov/2016 sem pedidos | Ressalva | Só compras de jan/2017 a ago/2018 |
 
-**Resultado geral:** APTA (0 reprovados, 3 ressalvas com decisão registrada)
+**Resultado geral:** APTA (0 reprovados, 6 ressalvas com decisão registrada)
 
 **Ressalvas e decisões:**
 
@@ -64,13 +74,15 @@ Execução de 16/12/2026. Detalhe completo em `reports/log_validacao.md`.
   - Os dados não apoiam o voucher: 3% de uso, igual ao resto da base.
   - 19 pedidos pagaram a menos, sem causa identificada.
   - Decisão: **seguir**. A receita do painel usa preço + frete da tabela de itens, então a divergência não afeta nenhum KPI.
-  - DIM_cep: 158 CEPs de clientes sem geolocalização → 279 pedidos (0,28%) fora do mapa. Aceito: não afeta a análise de concentração. 5 CEPs removidos por terem todos os pontos fora do Brasil.
+- **Critério 12:** 158 CEPs de clientes sem geolocalização → 279 pedidos (0,28%) fora do mapa. Aceito: não afeta a análise de concentração. 5 CEPs removidos por terem todos os pontos fora do Brasil.
+- **Critério 13:** em 202 dos 547 pedidos as notas são diferentes. Além disso, 789 `review_id` aparecem em 2 pedidos cada. 768 pedidos não têm avaliação e ficam fora das métricas de nota.
+- **Critério 14:** 1.729 pedidos (1,74%) ainda poderiam virar entrega. É o máximo que a P-01 pode estar deixando de fora.
 
 ## 3. Premissas assumidas (e como podem estar erradas)
 
 | # | Data | Premissa | Por quê | Como pode estar errada | Mitigação |
 |---|---|---|---|---|---|
-| P-01 | 16/12 | Só pedidos "delivered" entram nas métricas de prazo | Os outros não têm data de entrega | Muitos pedidos travados em trânsito subestimam o atraso | Registrar quantos ficaram de fora (critério 12) |
+| P-01 | 16/12 | Só pedidos "delivered" entram nas métricas de prazo | Os outros não têm data de entrega | Muitos pedidos travados em trânsito subestimam o atraso | Medido no critério 14: no máximo 1,74% dos pedidos |
 | P-02 | 16/12 | A data estimada é a promessa feita na compra | Campo gravado com o pedido | Se foi alterada depois, a "folga do prazo" perde sentido | Citar como limite no memo |
 | P-03 | 16/12 | Envio antes da aprovação = atraso no registro da aprovação | Mediana de 0,7 dia, padrão de lançamento tardio | Se a data errada for a de envio, o tempo de manuseio fica distorcido | Não usar aprovação → envio como KPI |
 | P-04 | 16/12 | Diferença pagamento × itens = juros de parcelamento | 98% dos divergentes parcelaram (51% no resto) | Taxa ou estorno contaminariam um KPI baseado em `payment_value` | Receita usa só preço + frete |
@@ -89,3 +101,6 @@ Execução de 16/12/2026. Detalhe completo em `reports/log_validacao.md`.
 | 16/12 | Hipótese de voucher explicando a diferença de pagamento (critério 11) | Não se confirmou | Uso de voucher nos divergentes (3%) igual ao do resto da base (4%) |
 | 28/12 | Célula SQL que lia uma tabela `orders` | Erro da IA | A tabela não existia no notebook (Catalog Error); a célula também refazia o que `pedidos_prazo` já tinha |
 | 28/12 | A base da H4 no notebook deveria dar 96.447 pedidos | Erro da IA | O notebook aplica o critério 15; o certo é 96.184 |
+| 15/12 | A base não identifica a transportadora | Confirmado em 28/12 | Nenhuma das 52 colunas dos 9 arquivos traz essa informação |
+| 28/12 | A skill `csv-data-summarizer` entregava uma "análise completa" | Incompleta | Não mostrou as avaliações repetidas nem os meses vazios; a skill foi refeita |
+| 29/12 | A H1 e o README estavam desatualizados | Erro da IA | Ela não tinha aberto as versões novas; os dois já estavam em dia |
