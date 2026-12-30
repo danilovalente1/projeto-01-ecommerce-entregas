@@ -161,13 +161,24 @@ O atraso se concentra nas rotas interestaduais **durante o pico** (compras de no
 | cama_mesa_banho | 3,51% ± 0,47 | 14,99% ± 1,24 |
 | Outras categorias | 3,97% ± 0,17 | 11,37% ± 0,39 |
 
-**4. É a rota?** Só em parte. Comparando com as outras categorias na mesma rota e no mesmo período, audio (11,70% × 7,85% esperado) e bebes (8,14% × 6,35%) continuam acima.
+**4. É a rota?** Só em parte. Esperado = taxa das outras categorias nas mesmas rotas e nos mesmos períodos.
+
+| Audio (334 pedidos) | % de atraso |
+|---|---|
+| Outras categorias, no geral | 6,80% |
+| Outras, nas rotas e períodos do audio (esperado) | 7,87% |
+| Audio (real) | 11,68% ± 3,4 |
+
+- A rota e o período explicam cerca de 1,1 p.p. da diferença; 3,8 p.p. seguem sem explicação.
+- **É pista, não prova:** o limite de baixo do audio (8,2%) fica só 0,4 p.p. acima do esperado, e o audio foi escolhido por ser o pior das 51 categorias. Exigindo 271 pedidos por rota, em vez de 100, a diferença cabe na margem de erro (10,26% × 7,55%).
+- **Ainda não sabemos** se produtos de audio tendem mesmo a atrasar mais.
+- bebes também continua acima (8,14% × 6,35%).
 
 **Exceção: beleza_saude.** O vendedor 06a2c3 (MA) tem 327 pedidos fora do pico e 16,8% de atraso. Sem ele, a categoria cai de 5,5% para 4,8% nesse período: quase metade do excesso sobre as outras categorias (4,0%). Também atrasam muito, com menos pedidos: beadbe (SP, 55 pedidos, 23,6%) e f7ba60 (SP, 108 pedidos, 12,0%).
 
 - **Recomendação:** acompanhar de perto esses três vendedores, em vez de agir por categoria.
 - Limites: a causa do atraso em audio e bebes segue sem explicação; audio tem só 345 pedidos. Os três vendedores e o pico foram achados depois de olhar os dados: são pistas, não prova. O 06a2c3 é o único vendedor do MA na base, então não dá para separar o efeito dele do efeito da distância.
-- Regras usadas: base da H4 com categoria informada (94.353 pedidos). Pedido com itens de categorias ou vendedores diferentes conta em cada um, o que muda alguns percentuais em centésimos entre as tabelas. O item 4 usa só rotas com 30+ pedidos de outras categorias no período; foi calculado com apoio da IA e não está no notebook.
+- Regras usadas: base da H4 com categoria informada (94.353 pedidos). Pedido com itens de categorias ou vendedores diferentes conta em cada um, o que muda alguns percentuais em centésimos entre as tabelas. No item 4, o audio usa só rotas com 100+ pedidos de outras categorias no período (margem de ±5 p.p.); 11 dos 345 pedidos ficaram fora. A conta de bebes usa 30+ e foi feita com apoio da IA, fora do notebook.
 
 ## Implicações para o memo (rascunho)
 
